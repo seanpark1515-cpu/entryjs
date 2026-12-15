@@ -1,10 +1,9 @@
 'use strict';
 
 /**
- * Logic Circuit PRO - basic logic reporter blocks.
- * These are registered as ordinary Entry blocks and currently appear
- * in the Calculation palette until the host Entry app adds a dedicated
- * "logic_circuit" category.
+ * Logic Circuit PRO - logic gate reporter blocks.
+ * EntryJS's category list is supplied by the host application, so these
+ * blocks are temporarily grouped with Calculation blocks.
  */
 const COLOR = '#C93625';
 const OUTLINE = '#9B251B';
@@ -14,11 +13,16 @@ function bit(value) {
 }
 
 function gateBlock(type, label, inputCount, operation) {
-    const params = [];
-    const defParams = [];
+    const params = [{
+        type: 'Text',
+        text: label,
+        color: '#FFF',
+    }];
+    const defParams = [null];
     const paramsKeyMap = {};
 
     for (let i = 0; i < inputCount; i += 1) {
+        const key = String.fromCharCode(65 + i);
         params.push({
             type: 'Block',
             accept: 'string',
@@ -28,7 +32,7 @@ function gateBlock(type, label, inputCount, operation) {
             type: 'number',
             params: ['0'],
         });
-        paramsKeyMap[String.fromCharCode(65 + i)] = i;
+        paramsKeyMap[key] = i + 1;
     }
 
     return {
@@ -48,12 +52,12 @@ function gateBlock(type, label, inputCount, operation) {
         func(sprite, script) {
             const values = [];
             for (let i = 0; i < inputCount; i += 1) {
-                values.push(bit(script.getNumberValue(String.fromCharCode(65 + i), script)));
+                const key = String.fromCharCode(65 + i);
+                values.push(bit(script.getNumberValue(key, script)));
             }
             return operation(...values);
         },
         syntax: { js: [], py: [] },
-        _logicCircuitLabel: label,
     };
 }
 
