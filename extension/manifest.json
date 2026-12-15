@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "논리 회로 PRO for 엔트리",
+  "version": "0.1.0",
+  "description": "엔트리 웹사이트에서 논리 게이트와 플립플롭을 실험하는 보조 확장 프로그램",
+  "permissions": [],
+  "host_permissions": [
+    "https://playentry.org/*",
+    "https://www.playentry.org/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://playentry.org/*",
+        "https://www.playentry.org/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "논리 회로 PRO"
+  }
+}
