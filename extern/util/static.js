@@ -227,6 +227,21 @@ EntryStatic.getAllBlocks = function () {
             ],
         },
         {
+            category: 'logic_circuit_pro',
+            blocks: [
+                'logic_input',
+                'logic_and',
+                'logic_or',
+                'logic_not',
+                'logic_nand',
+                'logic_nor',
+                'logic_xor',
+                'logic_xnor',
+                'logic_d_flip_flop_q',
+                'logic_d_flip_flop_qbar',
+            ],
+        },
+        {
             category: 'variable',
             blocks: [
                 'variableAddButton',
