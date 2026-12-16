@@ -1298,6 +1298,7 @@ Lang.Blocks = {
     ROBOID_sound_good_job: 'good job',
     SOUND: 'Sound',
     JUDGEMENT: 'Decision',
+    LOGIC_CIRCUIT_PRO: 'Logic Circuit',
     CALC: 'Figures',
     VARIABLE: 'Variable',
     ANALYSIS: 'Table',
