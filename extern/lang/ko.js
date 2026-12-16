@@ -759,6 +759,7 @@ Lang.Blocks = {
     BRUSH_stamp: '도장 찍기',
     BRUSH_start_drawing: '그리기 시작하기',
     BRUSH_stop_drawing: '그리기 멈추기',
+    LOGIC_CIRCUIT_PRO: '논리 회로',
     CALC: '계산',
     CALC_calc_mod_1: '',
     CALC_calc_mod_2: '/',
